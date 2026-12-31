@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مين عمل كده؟ اتجاهات التصميم</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0a1c21; --ink2:#10292f; --ink3:#1b3b42; --light:#fff0d2; --mist:#9db5b5; --wax:#cf4633; --paper:#efe6d3; --paper2:#e2d6bd; --brown:#2c241b; }
+* { box-sizing:border-box; margin:0; }
+body { font-family:"IBM Plex Sans Arabic","Segoe UI",sans-serif; background:#d9dedb; color:#14282c; line-height:1.65; padding:48px 24px 80px; }
+main { max-width:1040px; margin:auto; display:grid; gap:72px; }
+.ruq { font-family:"Aref Ruqaa","Segoe UI",serif; font-weight:700; line-height:1.35; }
+header h1 { font-size:56px; }
+header p, .note { max-width:62ch; }
+section > h2 { font-size:34px; }
+section > .note { margin-bottom:20px; }
+button { font:inherit; cursor:pointer; border:0; }
+button:focus-visible { outline:3px solid var(--wax); outline-offset:2px; }
+.app { border-radius:12px; overflow:hidden; box-shadow:0 24px 60px -20px #0a1c2199; min-height:560px; position:relative; }
+.bar { display:flex; align-items:center; gap:28px; padding:16px 28px; position:relative; z-index:3; font-size:15px; }
+.bar .ruq { font-size:24px; margin-inline-end:auto; }
+.bar span[aria-current] { font-weight:600; }
+.act { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.act button { padding:10px 18px; border-radius:6px; font-weight:500; font-size:15px; }
+.num { direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums; }
+
+/* 1: spotlight */
+.spot { background:var(--ink); color:var(--light); }
+.spot .bar span { color:var(--mist); } .spot .bar .ruq, .spot .bar span[aria-current] { color:var(--light); }
+.spot .bar { border-bottom:1px solid var(--ink3); }
+.spot .scene { position:absolute; top:66px; left:0; width:52%; height:calc(100% - 66px); }
+.spot[data-c="unsure"] .act .main { display:none; }
+.spot .say { position:relative; z-index:2; width:46%; padding:36px 28px 40px 0; margin-inline-start:28px; }
+.spot .when { color:var(--mist); font-size:15px; }
+.spot .say h3 { font-size:44px; margin:4px 0 12px; }
+.spot .say p { color:#d5dfd8; max-width:40ch; }
+.spot ul { list-style:none; padding:0; margin-top:22px; border-top:1px solid var(--ink3); }
+.spot li { padding:10px 0; border-bottom:1px solid var(--ink3); display:flex; justify-content:space-between; gap:16px; font-size:15px; }
+.spot li span:last-child { color:var(--mist); }
+.spot .act button { background:var(--ink3); color:var(--light); } .spot .act .main { background:var(--light); color:var(--ink); }
+.beam, .pool, .face, .ghost, .stamp { transition:opacity .5s ease; }
+.ghost { opacity:0; }
+.spot[data-c="likely"] .beam { opacity:.5; } .spot[data-c="likely"] .pool { opacity:.55; } .spot[data-c="likely"] .face { opacity:.62; }
+.spot[data-c="unsure"] .beam { opacity:.16; } .spot[data-c="unsure"] .pool { opacity:.2; } .spot[data-c="unsure"] .face { opacity:0; } .spot[data-c="unsure"] .ghost { opacity:1; }
+.try { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px; }
+.try button { padding:8px 16px; border-radius:6px; background:#c5cdc9; color:#14282c; } .try button[aria-pressed="true"] { background:var(--ink); color:var(--light); }
+
+/* 2: line-up */
+.line { background:#d3d9d2; color:#13262a; }
+.wall { position:relative; height:310px; margin-top:4px; background:repeating-linear-gradient(to bottom,#13262a33 0 1px,transparent 1px 44px); border-bottom:10px solid #13262a; display:grid; grid-template-columns:repeat(5,1fr); align-items:end; padding:0 72px; }
+.wall .h { position:absolute; left:20px; font-size:13px; color:#3d5357; }
+.sus { text-align:center; display:grid; justify-items:center; gap:8px; }
+.sus i { display:block; width:78px; border-radius:16px 16px 0 0; background:#8b9b99; }
+.sus.guilty i { width:112px; background:var(--wax); display:grid; place-items:center; }
+.sus b { font-weight:600; } .sus small { color:#3d5357; font-size:14px; }
+.line .say { padding:22px 28px 32px; display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:12px 32px; }
+.line .say h3 { font-size:38px; } .line .act { margin:0; } .line .act button { background:#b9c3bd; color:#13262a; } .line .act .main { background:#13262a; color:#fff; }
+
+/* 3: case file */
+.file { background:#5a4632; padding-bottom:36px; color:var(--brown); }
+.file .bar { color:#eadcc2; }
+.sheet { background:var(--paper); margin:22px 44px 0; padding:32px 40px 36px; position:relative; box-shadow:0 10px 24px #0005; display:grid; grid-template-columns:1fr 200px; gap:36px; }
+.sheet::before { content:"قضية رقم ٤٧"; position:absolute; top:-34px; right:0; background:var(--paper2); padding:4px 22px; height:34px; border-radius:8px 8px 0 0; font-weight:600; }
+.sheet h3 { font-size:40px; } .sheet dl { display:grid; grid-template-columns:auto 1fr; gap:8px 24px; margin-top:16px; padding-top:16px; border-top:2px solid #2c241b55; } .sheet dt { color:#6d5b44; } .sheet dd { margin:0; font-weight:500; }
+.photo { background:#fff; padding:12px 12px 10px; height:max-content; transform:rotate(-3deg); box-shadow:0 6px 14px #0003; text-align:center; font-weight:600; }
+.photo div { background:#c9bda5; height:150px; display:grid; place-items:center; margin-bottom:8px; }
+.stamp2 { position:absolute; left:56px; bottom:30px; color:var(--wax); border:4px solid; border-radius:8px; padding:0 22px; font-size:38px; transform:rotate(-9deg); }
+.file .act button { background:var(--paper2); color:var(--brown); } .file .act .main { background:var(--brown); color:var(--paper); }
+
+@media (max-width:760px) {
+  body { padding:28px 14px 56px; } header h1 { font-size:42px; }
+  .bar span:not(.ruq):not([aria-current]) { display:none; }
+  .spot .scene { position:relative; top:0; width:100%; height:300px; display:block; } .spot .say { width:auto; margin:0; padding:8px 22px 32px; }
+  .wall { padding:0 8px 0 40px; } .wall .h { left:6px; } .sus i { width:44px; } .sus.guilty i { width:58px; } .sus small, .sus b { font-size:12px; }
+  .sheet { grid-template-columns:1fr; margin-inline:14px; padding:28px 20px 96px; } .photo { width:180px; }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dl" viewBox="0 0 48 48"><path d="M24 8v22M14 21l10 10 10-10M10 40h28" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<main>
+<header>
+  <h1 class="ruq">مين عمل كده؟</h1>
+  <p>نفس الحادثة بثلاث طرق: برنامج اسمه Updater خطف الشاشة من لعبة. الأسماء والأرقام للعرض بس.</p>
+</header>
+
+<section>
+  <h2 class="ruq">١. تحت النور</h2>
+  <p class="note">أوضة ضلمة ولمبة واحدة، والمتهم واقف تحتها. قوة النور هي درجة التأكد: كل ما الدليل أقوى، الوش يبان أكتر.</p>
+  <div class="app spot" id="spot" data-c="sure">
+    <div class="bar"><span class="ruq">مين عمل كده؟</span><span aria-current="page">إيه اللي حصل</span><span>الخط الزمني</span><span>المتهمين</span><span>الإعدادات</span></div>
+    <svg class="scene" viewBox="0 0 520 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0d2" stop-opacity=".62"/><stop offset="1" stop-color="#fff0d2" stop-opacity=".1"/></linearGradient>
+        <radialGradient id="p"><stop offset="0" stop-color="#fff0d2" stop-opacity=".95"/><stop offset=".6" stop-color="#fff0d2" stop-opacity=".5"/><stop offset="1" stop-color="#fff0d2" stop-opacity=".12"/></radialGradient>
+        <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1c21" stop-opacity=".75"/><stop offset="1" stop-color="#0a1c21" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g class="beam"><path d="M232 118 L288 118 L452 470 L68 470 Z" fill="url(#b)"/></g>
+      <g class="pool"><ellipse cx="260" cy="470" rx="192" ry="40" fill="url(#p)"/></g>
+      <path d="M260 0V84" stroke="#1b3b42" stroke-width="4"/>
+      <path d="M244 82h32l6 14c22 5 36 14 40 26H198c4-12 18-21 40-26z" fill="#1b3b42"/><ellipse cx="260" cy="122" rx="34" ry="7" fill="#fff0d2"/>
+      <path d="M204 470h112l34 34H170z" fill="url(#s)"/>
+      <rect x="196" y="342" width="128" height="128" rx="28" fill="#06161a"/>
+      <g class="face"><rect x="196" y="342" width="128" height="128" rx="28" fill="#cf4633"/><path d="M224 342h72a28 28 0 0 1 28 28v6H196v-6a28 28 0 0 1 28-28z" fill="#fff0d2" opacity=".22"/><use href="#dl" x="224" y="370" width="72" height="72" color="#fff0d2"/></g>
+      <g class="ghost"><text x="260" y="432" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="84" fill="#9db5b5">؟</text></g>
+    </svg>
+    <div class="say">
+      <div class="when">النهارده، <span class="num">9:42</span> مساءً</div>
+      <h3 class="ruq" id="st">Updater هو اللي خطف الشاشة</h3>
+      <p id="sp">ظهر فوق اللعبة وانت بتلعب، ومن غير ما تبدّل بنفسك.</p>
+      <ul>
+        <li><span>خطفها من</span><span>Blur</span></li>
+        <li><span>شغّله</span><span id="sw">مهمة مجدولة</span></li>
+        <li><span>عملها قبل كده</span><span>4 مرات الأسبوع ده</span></li>
+      </ul>
+      <div class="act"><button class="main">وقّف المهمة</button><button>افتح مكانه</button><button>تجاهله</button></div>
+    </div>
+  </div>
+  <div class="try" role="group" aria-label="درجة التأكد">جرّب درجة التأكد:
+    <button data-v="sure" aria-pressed="true">أكيد</button><button data-v="likely" aria-pressed="false">غالباً</button><button data-v="unsure" aria-pressed="false">مش قادرين نحدد</button>
+  </div>
+</section>
+
+<section>
+  <h2 class="ruq">٢. طابور العرض</h2>
+  <p class="note">البرامج واقفة قدام حيطة القياس، وطول كل واحد هو عدد المرات اللي ضايقك فيها. خفيف وفيه هزار.</p>
+  <div class="app line">
+    <div class="bar"><span class="ruq">مين عمل كده؟</span><span>إيه اللي حصل</span><span>الخط الزمني</span><span aria-current="page">المتهمين</span><span>الإعدادات</span></div>
+    <div class="wall">
+      <span class="h num" style="bottom:212px">20</span><span class="h num" style="bottom:124px">10</span>
+      <div class="sus"><b>Launcher</b><small>6 مرات</small><i style="height:72px"></i></div>
+      <div class="sus"><b>Chat</b><small>9 مرات</small><i style="height:108px"></i></div>
+      <div class="sus guilty"><b>Updater</b><small>17 مرة</small><i style="height:204px"><svg width="56" height="56" color="#fff"><use href="#dl"/></svg></i></div>
+      <div class="sus"><b>Driver</b><small>4 مرات</small><i style="height:48px"></i></div>
+      <div class="sus"><b>Sync</b><small>3 مرات</small><i style="height:36px"></i></div>
+    </div>
+    <div class="say"><div><h3 class="ruq">Updater أكتر واحد ضايقك</h3><p>خطف الشاشة 17 مرة في 7 أيام.</p></div><div class="act"><button class="main">شوف التفاصيل</button><button>وقّفه</button></div></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="ruq">٣. ملف القضية</h2>
+  <p class="note">كل حادثة ملف ورق، فيه صورة المتهم والأدلة، وختم أحمر بالحكم.</p>
+  <div class="app file">
+    <div class="bar"><span class="ruq">مين عمل كده؟</span><span aria-current="page">القضايا</span><span>الخط الزمني</span><span>المتهمين</span><span>الإعدادات</span></div>
+    <div class="sheet" style="margin-top:52px">
+      <div>
+        <h3 class="ruq">خطف الشاشة من Blur</h3>
+        <dl><dt>المتهم</dt><dd>Updater</dd><dt>الوقت</dt><dd>النهارده، <span class="num">9:42</span> مساءً</dd><dt>شغّله</dt><dd>مهمة مجدولة</dd><dt>الدليل</dt><dd>ظهر فوق اللعبة من غير Alt+Tab ولا كليك</dd><dt>سوابق</dt><dd>4 مرات الأسبوع ده</dd></dl>
+        <div class="act"><button class="main">وقّف المهمة</button><button>افتح مكانه</button></div>
+      </div>
+      <div class="photo"><div><svg width="76" height="76" color="#cf4633"><use href="#dl"/></svg></div>Updater</div>
+      <div class="stamp2 ruq">أكيد</div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+const say = {
+  sure: ["Updater هو اللي خطف الشاشة", "ظهر فوق اللعبة وانت بتلعب، ومن غير ما تبدّل بنفسك.", "مهمة مجدولة"],
+  likely: ["غالباً Updater", "ظهر وانت بتكتب، ومفيش دليل إنك انت اللي فتحته.", "غالباً مهمة مجدولة"],
+  unsure: ["مش قادرين نحدد", "Updater ظهر بعد كليك منك على طول. ممكن تكون انت اللي فتحته.", "مش معروف"]
+};
+document.querySelectorAll(".try button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".try button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  spot.dataset.c = b.dataset.v; [st.textContent, sp.textContent, sw.textContent] = say[b.dataset.v];
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Push a tag like v1.0.0 and this tests, builds the installer and publishes it as a GitHub Release.
+# Installed copies look there for a newer version. They check the file against the sha256 GitHub gives for it.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet test tests/Tests.csproj
+      - run: dotnet build tools/Troublemaker
+      - run: dotnet test tests/Ui
+      - name: Build installer
+        shell: pwsh
+        run: ./build.ps1 -Version $env:GITHUB_REF_NAME.TrimStart('v')
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $test = @(if ($env:GITHUB_REF_NAME -like 'v0.*') { '--prerelease' })
+          gh release create "$env:GITHUB_REF_NAME" release/WhoDidThat-Setup.exe --repo "$env:GITHUB_REPOSITORY" --title "Who Did That $env:GITHUB_REF_NAME" --notes-file CHANGELOG.md --verify-tag @test

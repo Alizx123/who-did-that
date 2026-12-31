@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.4.0</Version>
+    <Company>Who Did That</Company>
+    <Product>Who Did That</Product>
+    <Copyright>GPL-3.0-or-later</Copyright>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- The recorder can run as admin: don't let the user's environment load code into it. -->
+    <StartupHookSupport>false</StartupHookSupport>
+  </PropertyGroup>
+</Project>

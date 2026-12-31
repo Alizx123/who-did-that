@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>WhoDidThat.Ui</RootNamespace>
+    <AssemblyName>WhoDidThat</AssemblyName>
+    <StartupObject>WhoDidThat.Ui.Program</StartupObject>
+    <ApplicationIcon>..\..\design\app.ico</ApplicationIcon>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Compile Include="..\Shared\*.cs" />
+    <Compile Include="..\Recorder\Win.cs" />
+    <Resource Include="Fonts\*.ttf" />
+    <Resource Include="..\..\design\app.ico" Link="app.ico" />
+    <None Include="Fonts\*-OFL.txt" CopyToOutputDirectory="PreserveNewest" LinkBase="Fonts" />
+    <ProjectReference Include="..\Core\Core.csproj" />
+    <InternalsVisibleTo Include="UiTests" />
+  </ItemGroup>
+</Project>

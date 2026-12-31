@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>مين عمل كده؟ الهوية البصرية</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a1c21;--ink2:#10292f;--ink3:#1f434b;--light:#fff0d2;--mist:#9db5b5;--wax:#cf4633}
+*{box-sizing:border-box;margin:0}
+body{font-family:"IBM Plex Sans Arabic","Segoe UI",sans-serif;background:#cbd3cf;color:#12262a;line-height:1.6;font-size:15px}
+.r{font-family:"Aref Ruqaa","Segoe UI",serif;font-weight:700;line-height:1.35}
+.board{width:1360px;margin:auto;padding:56px 60px 64px}
+h2{font-size:40px;margin-bottom:10px}.lead{max-width:70ch;font-size:17px;margin-bottom:28px}
+svg{display:block}
+.win{background:var(--ink);color:var(--light);border-radius:9px;overflow:hidden;border:1px solid #2b525a;box-shadow:0 22px 48px -16px #0a1c21aa;position:relative;display:flex;flex-direction:column}
+.tb{height:36px;display:flex;align-items:center;gap:9px;padding-inline-start:12px;font-size:13px;color:var(--mist);flex:none;position:relative;z-index:2}
+.cap{margin-right:auto;display:flex;height:100%}.setup .cap i:nth-child(2){display:none}.cap i{width:44px;display:grid;place-items:center}
+.btn{display:inline-block;padding:9px 20px;border-radius:6px;background:var(--ink3);color:var(--light);font-weight:500}.btn.m{background:var(--light);color:var(--ink)}
+.dim{color:var(--mist)}
+/* icons */
+.icons{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center}
+.sizes{display:flex;align-items:end;gap:34px}.sizes div{display:grid;justify-items:center;gap:10px;font-size:14px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}.why b{display:block;font-size:17px}
+/* setup */
+.setups{display:grid;grid-template-columns:1fr 1fr;gap:36px 32px}
+.setup{height:420px}.setup .in{flex:1;display:grid;grid-template-columns:1fr 262px;min-height:0}
+.setup .sc{order:2;margin-top:-36px;height:420px;width:262px}
+.setup .tx{padding:18px 30px 24px 0;display:flex;flex-direction:column;margin-inline-start:30px;padding-inline:0}
+.setup h3{font-size:33px;margin-bottom:6px}.setup .f{margin-top:auto;display:flex;gap:10px}
+.ck{display:flex;gap:11px;margin-top:13px}.ck s{flex:none;width:20px;height:20px;border-radius:5px;background:var(--light);display:grid;place-items:center;margin-top:3px}.ck small{display:block;color:var(--mist);font-size:13.5px;line-height:1.5}
+.pg{height:8px;background:var(--ink3);border-radius:4px;overflow:hidden;margin:22px 0 10px}.pg i{display:block;height:100%;width:62%;background:var(--light)}
+.capn{font-weight:600;margin-bottom:8px}
+/* desktop */
+.desk{height:400px;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(160deg,#4f7480,#1d3b47)}
+.di{position:absolute;top:30px;right:34px;width:104px;color:#fff;text-align:center;font-size:14px;display:grid;justify-items:center;gap:6px;text-shadow:0 1px 3px #000}
+.task{position:absolute;inset:auto 0 0;height:52px;background:#16232aee;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff}
+.task .p{width:34px;height:34px;border-radius:7px;background:#3d5159}.task .a{padding:5px;border-radius:7px;background:#ffffff1c}
+.tray{position:absolute;left:18px;display:flex;align-items:center;gap:13px;font-size:12.5px;line-height:1.35;direction:ltr;text-align:right}
+.toast{position:absolute;left:18px;bottom:66px;width:392px;background:var(--ink2);border:1px solid #2b525a;border-radius:9px;color:var(--light);padding:14px 16px 16px;box-shadow:0 14px 30px #0008}
+.toast .r{font-size:25px;margin:4px 0 8px}.toast .b{display:flex;gap:8px;margin-top:12px}.toast .btn{padding:6px 16px;font-size:14px}
+.states{position:absolute;top:34px;left:34px;display:flex;gap:34px;color:#fff}.states div{display:flex;gap:14px;align-items:center}.states span{background:#16232a;padding:9px;border-radius:7px}
+/* app */
+.app{height:700px}.app .in{flex:1;display:grid;grid-template-columns:214px 1fr;min-height:0}
+nav{border-inline-end:1px solid var(--ink3);padding:12px;display:flex;flex-direction:column;gap:4px}
+nav .lg{display:flex;align-items:center;gap:10px;font-size:23px;padding:6px 6px 18px}
+nav a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:7px;color:var(--mist)}nav a.on{background:var(--ink3);color:var(--light);font-weight:600}
+nav a:last-child{margin-top:auto}
+.main{display:grid;grid-template-rows:1fr auto;min-height:0}
+.hero{display:grid;grid-template-columns:1fr 430px;min-height:0}.hero .sc{height:100%;margin-top:-36px;height:calc(100% + 36px)}
+.say{padding:34px 40px 0 0;padding-inline:40px 0}.say h3{font-size:46px;margin:2px 0 8px}
+.facts{border-top:1px solid var(--ink3);margin:18px 0 22px}.facts div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ink3)}
+.tl{border-top:1px solid var(--ink3);padding:18px 40px 22px}.tl .t{display:flex;justify-content:space-between;margin-bottom:4px}
+/* tokens */
+.tok{display:grid;grid-template-columns:repeat(5,1fr);border-radius:12px;overflow:hidden}.tok div{padding:74px 18px 16px;font-size:14px}.tok b{display:block;font-size:17px}
+.type{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px;align-items:end}
+</style></head><body>
+<div class="board" id="b1">
+ <h2 class="r">الأيقونة</h2>
+ <p class="lead">لمبة التحقيق منوّرة على المتهم، والمتهم هو البرنامج نفسه وعليه علامة استفهام. دي الجملة «مين عمل كده؟» مرسومة.</p>
+ <div class="icons"><div data-icon="280"></div>
+  <div><div class="sizes"><div><i data-icon="128"></i>128</div><div><i data-icon="64"></i>64</div><div><i data-icon="48"></i>48</div><div><i data-icon="32"></i>32</div><div><i data-icon="24"></i>24</div><div><i data-icon="16"></i>16</div></div>
+  <div class="why"><p><b>اللمبة</b>البرنامج نفسه: بيكشف اللي حصل في الضلمة.</p><p><b>المربع الأحمر</b>البرنامج المتهم. الأحمر مش بيظهر غير عليه.</p><p><b>النور</b>درجة التأكد: كل ما الدليل أقوى، النور أقوى.</p></div></div></div>
+</div>
+
+<div class="board" id="b2">
+ <h2 class="r">التسطيب</h2>
+ <p class="lead">بيبدأ في أوضة ضلمة، والنور بيزيد مع التقدم، ولما يخلص اللمبة تنوّر كاملة. أول ما البرنامج يفتح، انت خلاص فاهم يعني إيه نور.</p>
+ <div class="setups">
+  <div><p class="capn">1. البداية</p><div class="win setup" data-t="تسطيب مين عمل كده؟"><div class="in"><div class="sc" data-scene="0.12,ghost"></div><div class="tx"><h3 class="r">مين عمل كده؟</h3><p>برنامج يقولك مين خطف الشاشة، ومين فتح الشباك الأسود، ومين صحّى الجهاز.</p><p class="dim" style="margin-top:12px">مجاني ومفتوح المصدر. كل حاجة بتفضل على جهازك.</p><div class="f"><span class="btn m">ابدأ</span><span class="btn">إلغاء</span></div></div></div></div></div>
+  <div><p class="capn">2. الصلاحيات</p><div class="win setup" data-t="تسطيب مين عمل كده؟"><div class="in"><div class="sc" data-scene="0.3,ghost"></div><div class="tx"><h3 class="r">نراقب إيه؟</h3><div class="ck"><s></s><div>مين خطف الشاشة<small>شغال من غير أي صلاحية</small></div></div><div class="ck"><s></s><div>تفاصيل أكتر بصلاحية Admin<small>سطر الأوامر، ومين مانع الجهاز ينام</small></div></div><div class="ck"><s></s><div>يبدأ مع الويندوز<small>عشان يشوف الحادثة وقت ما تحصل</small></div></div><p class="dim" style="margin-top:14px;font-size:13.5px">مش بنسجل اللي بتكتبه ولا عناوين الشبابيك.</p><div class="f"><span class="btn m">سطّب</span><span class="btn">رجوع</span></div></div></div></div></div>
+  <div><p class="capn">3. وهو بيتسطب</p><div class="win setup" data-t="تسطيب مين عمل كده؟"><div class="in"><div class="sc" data-scene="0.62,ghost"></div><div class="tx"><h3 class="r">بننوّر المكان</h3><p>بننقل ملفات البرنامج.</p><div class="pg"><i></i></div><p class="dim">62%</p><div class="f"><span class="btn">إلغاء</span></div></div></div></div></div>
+  <div><p class="capn">4. النهاية</p><div class="win setup" data-t="تسطيب مين عمل كده؟"><div class="in"><div class="sc" data-scene="1,none"></div><div class="tx"><h3 class="r">اللمبة نوّرت</h3><p>البرنامج شغال جنب الساعة. لو حصلت حاجة غريبة، دوس على اللمبة وهتعرف مين.</p><div class="ck"><s></s><div>حط أيقونة على سطح المكتب</div></div><div class="f"><span class="btn m">افتح البرنامج</span><span class="btn">إنهاء</span></div></div></div></div></div>
+ </div>
+</div>
+
+<div class="board" id="b3">
+ <h2 class="r">على الويندوز</h2>
+ <p class="lead">اللمبة جنب الساعة مطفية طول ما الدنيا هادية، وبتنوّر لما تحصل حادثة. من غير ما تفتح البرنامج تعرف فيه حاجة ولا لأ.</p>
+ <div class="desk"><div class="di"><i data-icon="64"></i>مين عمل كده؟</div>
+  <div class="states"><div><span data-tray="off,30"></span>هادي، بيراقب</div><div><span data-tray="on,30"></span>حصلت حادثة</div><div><span data-tray="pause,30"></span>متوقف مؤقتاً</div></div>
+  <div class="toast"><div style="display:flex;gap:9px;align-items:center;font-size:13px" class="dim"><i data-icon="24"></i>مين عمل كده؟</div><div class="r">Updater خطف الشاشة</div><p>خرّجك من Blur من غير ما تبدّل بنفسك.</p><div class="b"><span class="btn m">التفاصيل</span><span class="btn">تجاهله</span></div></div>
+  <div class="task"><i class="p"></i><i class="p"></i><i class="a" data-icon="32"></i><i class="p"></i><div class="tray"><span data-tray="on,20"></span><span>9:42 PM<br>12/31/2026</span></div></div></div>
+</div>
+
+<div class="board" id="b4">
+ <h2 class="r">البرنامج من جوه</h2>
+ <p class="lead">نفس الأوضة ونفس اللمبة. المتهم تحت النور، والأدلة جنبه، واليوم كله تحت.</p>
+ <div class="win app" data-t="مين عمل كده؟"><div class="in"><nav id="nav"></nav><div class="main">
+  <div class="hero"><div class="say"><p class="dim">آخر حادثة، النهارده 9:42 مساءً</p><h3 class="r">Updater خطف الشاشة</h3><p>ظهر فوق اللعبة وانت بتلعب، ومن غير ما تبدّل بنفسك. <b>متأكدين.</b></p><div class="facts"><div><span class="dim">خطفها من</span><span>Blur</span></div><div><span class="dim">شغّله</span><span>مهمة مجدولة</span></div><div><span class="dim">عملها قبل كده</span><span>4 مرات الأسبوع ده</span></div></div><span class="btn m">وقّف المهمة</span> <span class="btn">افتح مكانه</span> <span class="btn">تجاهله</span></div><div class="sc" data-scene="1,face"></div></div>
+  <div class="tl"><div class="t"><b>النهارده</b><span class="dim">3 حوادث</span></div><svg id="tl" width="100%" height="76" viewBox="0 0 940 76"></svg></div>
+ </div></div></div>
+</div>
+
+<div class="board" id="b5">
+ <h2 class="r">الألوان والخط</h2>
+ <p class="lead">خمس ألوان بس، وكل واحد له شغلانة.</p>
+ <div class="tok"><div style="background:#0a1c21;color:#fff0d2"><b>الضلمة</b>الخلفية<br>0A1C21</div><div style="background:#1f434b;color:#fff0d2"><b>الحيطة</b>الخطوط والأزرار<br>1F434B</div><div style="background:#9db5b5"><b>الضباب</b>الكلام الثانوي<br>9DB5B5</div><div style="background:#fff0d2"><b>النور</b>الكلام والزرار الأساسي<br>FFF0D2</div><div style="background:#cf4633;color:#fff"><b>المتهم</b>للمتهم بس<br>CF4633</div></div>
+ <div class="type"><div><p>Aref Ruqaa للاسم والحكم</p><p class="r" style="font-size:62px">مين عمل كده؟</p></div><div><p>IBM Plex Sans Arabic لباقي الكلام</p><p style="font-size:26px;font-weight:500">ظهر فوق اللعبة من غير ما تبدّل بنفسك.</p></div></div>
+</div>
+<script>
+let n=0;const Q=(c,w=5)=>`<path d="M31 15a8 8 0 1 0-11 9.4c2.6 1 4 2.6 4 5.2v1.4" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="39.4" r="${w*.68}" fill="${c}"/>`;
+function icon(s){const i='i'+n++;
+ if(s<=24)return `<svg width="${s}" height="${s}" viewBox="0 0 16 16"><rect width="16" height="16" rx="3.4" fill="#0a1c21"/><path d="M6 1h4l5 13H1z" fill="#fff0d2"/><rect x="5" y="7" width="6" height="6" rx="1.2" fill="#cf4633"/></svg>`;
+ const big=s>=48;
+ return `<svg width="${s}" height="${s}" viewBox="0 0 256 256"><defs><linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0d2"/><stop offset="1" stop-color="#d9c496"/></linearGradient><linearGradient id="${i}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16363d"/><stop offset="1" stop-color="#0a1c21"/></linearGradient></defs>
+ <rect x="2" y="2" width="252" height="252" rx="56" fill="url(#${i}b)" stroke="#2b525a" stroke-width="3"/>
+ <path d="M104 60h48l72 150a96 22 0 0 1-192 0z" fill="url(#${i})"/><ellipse cx="128" cy="210" rx="96" ry="22" fill="#fff0d2"/>
+ ${big?'<path d="M128 4v24" stroke="#5d8289" stroke-width="8"/>':''}<path d="M112 24h32l6 14c22 4 32 13 36 26H70c4-13 14-22 36-26z" fill="#5d8289"/><ellipse cx="128" cy="64" rx="${big?32:36}" ry="7" fill="#fffaf0"/>
+ <path d="M84 208h88l14 18H70z" fill="#0a1c21" opacity=".28"/>
+ <rect x="${big?78:72}" y="${big?108:98}" width="${big?100:112}" height="${big?100:112}" rx="22" fill="#cf4633"/><svg x="${big?84:76}" y="${big?112:100}" width="${big?88:104}" height="${big?92:108}" viewBox="4 1 40 46">${Q('#fff0d2',big?5.4:6.4)}</svg></svg>`}
+function tray(k,s,light){const c=light?["#33545c","#16363d"]:["#9db5b5","#c9d6d6"],on=k=='on';return `<svg width="${s}" height="${s}" viewBox="0 0 16 16">${on?`<path d="M5.5 5.5h5L15 15H1z" fill="#fff0d2" ${light?'stroke="#33545c" stroke-width=".8"':''}/><rect x="5.3" y="9.4" width="5.4" height="5.4" rx="1.1" fill="#cf4633"/>`:`<path d="M5.5 6.4 2 14.4h12L10.5 6.4" fill="none" stroke="${c[0]}" stroke-width="1.2" stroke-linejoin="round"/>`}<path d="M7 1h2l.5 1.4c2 .4 3 1.4 3.3 3.1H3.2C3.5 3.8 4.500 2.800 6.500 2.400z" fill="${on&&!light?'#fff':c[1]}"/>${k=='pause'?`<path d="M6.600 9v3.600M9.400 9v3.600" stroke="${c[1]}" stroke-width="1.500"/>`:''}</svg>`}
+function scene(l,who){const i='s'+n++;
+ return `<svg width="100%" height="100%" viewBox="0 0 430 520" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0d2" stop-opacity=".72"/><stop offset="1" stop-color="#fff0d2" stop-opacity=".12"/></linearGradient><radialGradient id="${i}p"><stop offset="0" stop-color="#fff0d2"/><stop offset=".6" stop-color="#fff0d2" stop-opacity=".55"/><stop offset="1" stop-color="#fff0d2" stop-opacity=".12"/></radialGradient></defs>
+ <path d="M190 122h50l110 306H80z" fill="url(#${i})" opacity="${l}"/><ellipse cx="215" cy="428" rx="135" ry="29" fill="url(#${i}p)" opacity="${l}"/>
+ <path d="M215 0v86" stroke="#2b525a" stroke-width="4"/><path d="M200 84h30l6 14c21 5 34 13 38 25H156c4-12 17-20 38-25z" fill="#2b525a"/><ellipse cx="215" cy="123" rx="31" ry="6" fill="#fff0d2" opacity="${.25+.75*l}"/>
+ ${who=='face'?`<path d="M161 428h108l26 24H135z" fill="#0a1c21" opacity=".5"/><rect x="157" y="312" width="116" height="116" rx="25" fill="#cf4633"/><path d="M215 336v44M196 362l19 19 19-19M190 402h50" fill="none" stroke="#fff0d2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`:''}
+ ${who=='ghost'?`<rect x="157" y="312" width="116" height="116" rx="25" fill="#06161a"/><svg x="169" y="320" width="92" height="100" viewBox="4 1 40 46">${Q('#9db5b5')}</svg>`:''}</svg>`}
+const each=(k,f)=>document.querySelectorAll(`[data-${k}]`).forEach(e=>f(e,e.dataset[k].split(',')));
+each('t',(e,[t])=>e.insertAdjacentHTML('afterbegin',`<div class="tb">${icon(16)}<span>${t}</span><span class="cap"><i><svg width="11" height="11"><path d="M0 5.500h11" stroke="#9db5b5"/></svg></i><i><svg width="11" height="11"><rect x=".5" y=".5" width="10" height="10" fill="none" stroke="#9db5b5"/></svg></i><i><svg width="11" height="11"><path d="M0 0l11 11M11 0L0 11" stroke="#9db5b5"/></svg></i></span></div>`));
+each('icon',(e,[s])=>e.innerHTML=icon(+s));each('tray',(e,[k,s])=>e.innerHTML=tray(k,s));each('scene',(e,[l,w])=>e.innerHTML=scene(+l,w));
+document.querySelectorAll('.ck s').forEach(e=>e.innerHTML='<svg width="12" height="10"><path d="M1 5l4 4 6-8" fill="none" stroke="#0a1c21" stroke-width="2.200"/></svg>');
+const I={a:'M10 2v3M5 9a5 5 0 0 1 10 0zM6 12l-2 6M14 12l2 6M10 12v5',b:'M2 10h16M5 7v6M11 5v10M15 8v4',c:'M4 17V9h3v8M9 17V4h3v13M14 17v-6h3v6',d:'M16 12A7 7 0 1 1 8 4a6 6 0 0 0 8 8z',e:'M3 6h14M3 14h14M7 4v4M13 12v4'};
+nav.innerHTML=`<div class="lg r">${icon(32)}مين عمل كده؟</div>`+[['a','إيه اللي حصل'],['b','الخط الزمني'],['c','المتهمين'],['e','الإعدادات']].map(([k,t],i)=>`<a class="${i?'':'on'}"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="${I[k]}"/></svg>${t}</a>`).join('');
+const X=h=>930-(h-12)/12*920;let g='<path d="M0 44H940" stroke="#1f434b" stroke-width="2"/>';
+for(const h of [12,15,18,21,24])g+=`<text x="${Math.min(918,Math.max(22,X(h)))}" y="70" fill="#9db5b5" font-size="13" text-anchor="middle" direction="ltr">${h%12||12} ${h==24?'AM':'PM'}</text>`;
+for(const [h,t,c] of [[14.3,'شباك أسود','#fff0d2'],[17.2,'الجهاز صحي','#fff0d2'],[21.700,'خطف الشاشة','#cf4633']])g+=`<circle cx="${X(h)}" cy="44" r="7" fill="${c}"/><text x="${X(h)}" y="24" fill="#fff0d2" font-size="14" text-anchor="middle">${t}</text>`;
+tl.innerHTML=g;
+const only=location.hash.slice(1);
+if(only=='sheet'){document.body.style.background='transparent';document.body.innerHTML='<div style="position:relative;direction:ltr">'+[256,128,64,48,32,24,16].reduce((a,s)=>[a[0]+`<div style="position:absolute;top:0;left:${a[1]}px">${icon(s)}</div>`,a[1]+s],['',0])[0]+'</div>'}
+else if(only=='tray'){document.body.style.background='transparent';let x=0,h='';for(const l of [0,1])for(const k of ['off','on','pause'])for(const z of [16,20,24,32,48]){h+=`<div style="position:absolute;top:0;left:${x}px">${tray(k,z,l)}</div>`;x+=z}document.body.innerHTML='<div style="position:relative;direction:ltr">'+h+'</div>'}
+else if(only)document.querySelectorAll('.board').forEach(b=>b.hidden=b.id!=only);
+</script></body></html>
