@@ -9,7 +9,7 @@ $work = Join-Path ([IO.Path]::GetTempPath()) ("wdt-build-" + [guid]::NewGuid().T
 function Invoke-Dotnet { & dotnet @args; if ($LASTEXITCODE) { throw "dotnet $($args[0]) $($args[1]) failed" } }
 try {
     # Both programs share one folder and one copy of .NET, so people have nothing else to install.
-    foreach ($p in 'Recorder', 'Ui') { Invoke-Dotnet publish "$PSScriptRoot\src\$p" -c Release -r win-x64 --self-contained true -o $files -v q --nologo "-p:Version=$Version" -p:DebugType=none -p:SatelliteResourceLanguages=en }
+    foreach ($p in 'Recorder', 'Ui') { Invoke-Dotnet publish "$PSScriptRoot\src\$p" -c Release -r win-x64 --self-contained true -o $files -v q --nologo "-p:Version=$Version" "-p:DebugType=none" "-p:SatelliteResourceLanguages=en" }
     Invoke-Dotnet publish "$PSScriptRoot\src\Setup" -c Release -o "$work\un" -v q --nologo "-p:Version=$Version"
     Copy-Item "$work\un\uninstall.exe" $files
     if (Test-Path "$PSScriptRoot\LICENSE") { Copy-Item "$PSScriptRoot\LICENSE" "$files\LICENSE.txt" }
